@@ -1,0 +1,28 @@
+services:
+  cowrie:
+    image: cowrie/cowrie:latest
+    container_name: cowrie-honeypot
+    restart: unless-stopped
+    mem_limit: 256m
+    environment:
+      - COWRIE_TELNET_ENABLED=yes
+    ports:
+      - "22:2222"
+      - "23:2223"
+    volumes:
+      - ./data/cowrie/logs:/cowrie/cowrie-git/var/log/cowrie
+      - ./data/cowrie/downloads:/cowrie/cowrie-git/var/lib/cowrie/downloads
+
+  opencanary:
+    build:
+      context: .
+      dockerfile: Dockerfile.opencanary
+    container_name: opencanary-honeypot
+    restart: unless-stopped
+    mem_limit: 256m
+    ports:
+      - "21:21"
+      - "80:80"
+    volumes:
+      - ./configs/opencanary.conf:/root/.opencanary.conf:ro
+      - ./data/opencanary:/var/tmp

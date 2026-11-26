@@ -1,0 +1,4 @@
+ioc_type,indicator,event_count,reputation_score,isp_or_engines,country,status
+IPv4,172.18.0.1,51,N/A,Private/Simulated Lab Network,LOCAL,INTERNAL_IP
+SHA256,275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f,1,63/73,https://secure.eicar.org/eicar.com,N/A,ENRICHED
+SHA256,25ddf2c883e0d1958ea971d279a7e4f0fd446724ee3db7db19dadabd4a62e484,1,0/75,http://example.com/payload.sh,N/A,ENRICHED
